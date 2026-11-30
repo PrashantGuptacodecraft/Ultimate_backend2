@@ -8,12 +8,14 @@ const express = require('express');
 const storeRouter = require("./routes/storeRouter")
 const hostRouter = require("./routes/hostRouter")
 const rootDir = require("./utils/pathUtil");
+const authRouter = require("./routes/authRouter");
 const errorsController = require("./controllers/errors");
 const mangoose = require('mongoose');
 const app = express();
 
 app.set('view engine', 'ejs');
 app.set('views', 'views');
+app.use(authRouter);
 
 app.use(express.urlencoded());
 app.use(storeRouter);
